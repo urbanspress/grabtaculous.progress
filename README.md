@@ -21,7 +21,7 @@
 3. **Curated 1-Click App Marketplace (`catalog/`) & Node Migration Engine:**
    - Pinned, digest-verified blueprints for **`GrabLab CMS + Grex Theme Builder + Groxy AI`**, standalone `Grisp` apps, private Postgres/MariaDB/Redis data stores, and companion self-hosted apps including **`searxng`** and isolated **`wordpress-fpm`**, plus SHA-256 verified Contabo -> Bluehost migration bundles (`migrate-export` / `migrate-import`).
 4. **Zero-Downtime `Grisp` Rollouts & Pre-Deploy Snapshot Rollbacks:**
-   - Enforces `grabman solve --verify` + `grab check`, captures an immutable Pre-Deploy Snapshot before every rollout, swaps workers/generations safely behind `/_ready` probes (`30s` drain), and rolls back automatically or in 1 click if anything fails.
+   - Enforces `grab solve --verify` + `grab check`, captures an immutable Pre-Deploy Snapshot before every rollout, swaps workers/generations safely behind `/_ready` probes (`30s` drain), and rolls back automatically or in 1 click if anything fails.
 
 ---
 

@@ -50,7 +50,7 @@ grabtaculous edge render --profile auto --out-dir / --json
 1. `etc/nginx/nginx.conf` sets profile-matched `worker_processes`, `keepalive_requests 10000;`, `reset_timedout_connection on;`, `gzip_http_version 1.1;`, and profile-aware `open_file_cache`.
 2. `etc/nginx/sites-available/grisp.conf`, `etc/nginx/conf.d/grisp-locations.inc`, and `etc/nginx/sites-available/grisp-domain.conf.template` declare exact worker ports and `keepalive` (`4` workers / `keepalive 128` on `vps-6c-12g`; `6` workers / `keepalive 192` on `vps-8c-16g..32g`; `12` workers / `keepalive 384` on `vps-16c-64g`), all 9 production routes (`/_protected_media/`, `/_protected_b2/`, `/api/webhooks/`, `/api/commerce/webhooks/`, `/media/` `limit_rate_after 20m; limit_rate 12m;`), and fail-closed catch-all `444` / `ssl_reject_handshake on;`.
 3. `deploy/docker-compose.yml`, `deploy/postgres/postgresql.conf`, `deploy/reload-workers.sh` (`WORKER_COUNT`), `deploy/grab.data.json`, and `deploy/grab.platform.json` match the selected profile.
-4. **StrictJSON Guard (`GRAB-E210`):** `deploy/grab.platform.json` contains **zero unknown fields** (never emits an unknown `"count"` field inside `"workers"`) and uses loopback-only `"allowed_cidrs": ["127.0.0.1/32", "::1/128"]` so `grabman doctor --strict` and `grab check` pass with zero RFC-1918 IP warnings.
+4. **StrictJSON Guard (`GRAB-E210`):** `deploy/grab.platform.json` contains **zero unknown fields** (never emits an unknown `"count"` field inside `"workers"`) and uses loopback-only `"allowed_cidrs": ["127.0.0.1/32", "::1/128"]` so `grab doctor --strict` and `grab check` pass with zero RFC-1918 IP warnings.
 
 ---
 
@@ -61,15 +61,15 @@ Validate edge syntax, lockfile integrity, and workspace prerequisites **before**
 ```bash
 sudo nginx -t
 grabtaculous audit --dir /opt/grisp-stack --file deploy/docker-compose.yml --require-digest --json
-grabman doctor --dir /opt/grisp-stack --strict --json
-grabman solve --dir /opt/grisp-stack --verify --json
+grab doctor --dir /opt/grisp-stack --strict --json
+grab solve --dir /opt/grisp-stack --verify --json
 ```
 
 *(If running in a pre-staged directory without `grabman.json`, verify `grab.data.json` / `grab.platform.json` and `sudo nginx -t` cleanly before cutover.)*
 
 **Pass Criteria:**
 - `nginx -t` prints `syntax is ok` and `test is successful`.
-- `grabtaculous audit`, `grabman doctor --strict`, and `grabman solve --verify` exit `0`.
+- `grabtaculous audit`, `grab doctor --strict`, and `grab solve --verify` exit `0`.
 
 ---
 
