@@ -19,7 +19,7 @@
 2. **Hardened `--read-only` Container, NGINX `1.30.6` HTTP/3 & `X-Accel-Redirect` Orchestration:**
    - Every container stack enforces `read_only: true`, `cap_drop: ["ALL"]`, `no-new-privileges:true`, non-root UID `65532`, loopback port binding, private database networking, hardware-adaptive VPS sizing (`vps-6c-12g` through `vps-16c-64g`), a `>= 15 GB` NVMe safety reserve guard, and automatic HTTPS via **Caddy** (default), official **`nginx.org` NGINX `1.30.6` (HTTP/3, `aio threads;`, `/_protected_media/` + Backblaze B2 `/_protected_b2/` `X-Accel-Redirect`)**, or **Cloudflare Tunnel**.
 3. **Curated 1-Click App Marketplace (`catalog/`) & Node Migration Engine:**
-   - Pinned, digest-verified blueprints for **`GrabLab CMS + Grex Theme Builder + Groxy AI`**, standalone `Grisp` apps, private Postgres/MariaDB/Redis data stores, and companion self-hosted apps including **`searxng`** and isolated **`wordpress-fpm`**, plus SHA-256 verified Contabo -> Bluehost migration bundles (`migrate-export` / `migrate-import`).
+   - Pinned, digest-verified blueprints for **`GrabLab CMS + Grex Theme Builder + Grex AI`**, standalone `Grisp` apps, private Postgres/MariaDB/Redis data stores, and companion self-hosted apps including **`searxng`** and isolated **`wordpress-fpm`**, plus SHA-256 verified Contabo -> Bluehost migration bundles (`migrate-export` / `migrate-import`).
 4. **Zero-Downtime `Grisp` Rollouts & Pre-Deploy Snapshot Rollbacks:**
    - Enforces `grab solve --verify` + `grab check`, captures an immutable Pre-Deploy Snapshot before every rollout, swaps workers/generations safely behind `/_ready` probes (`30s` drain), and rolls back automatically or in 1 click if anything fails.
 
@@ -33,8 +33,8 @@
 | **Reactive Frontend Runtime & 20-Element Library** | `urbanspress/grex-js` | `>= v1.0.0 (< v2.0.0)` | Zero-`<div>` UI contracts & compiled static bundles |
 | **Flagship Zero-Plugin CMS** | `urbanspress/grablab-cms` | `>= v1.0.1 (< v2.0.0)` | 1-click CMS stack with `--read-only` Compose contract |
 | **Exclusive `mode: "visual"` Theme & Studio** | `urbanspress/grex-builder` | `>= v1.0.0 (< v2.0.0)` | Auto-wired exclusive visual theme & `/static/grex/` assets |
-| **Autonomous Design, Content & SEO Agent** | `urbanspress/groxy-ai` | `>= v1.0.0 (< v2.0.0)` | Optional AI stack & `Site DNA` snapshot payloads |
-| **Scaffolder, Orchestrator & Discreet VPS Panel** | `urbanspress/grabman`, `urbanspress/grabtaculous`, `urbanspress/gashboard` | `>= v0.1.0 (< v2.0.0)` (`v1.1.1`) | Lockfile verification, `--read-only` orchestration, NGINX `1.30.6` HTTP/3, `--profile auto` & rollback |
+| **Autonomous Design, Content & SEO Agent** | `urbanspress/grex-ai` | `>= v1.0.0 (< v2.0.0)` | Optional AI stack & `Site DNA` snapshot payloads |
+| **Scaffolder, Orchestrator & Discreet VPS Panel** | `urbanspress/grab`, `urbanspress/grabtaculous`, `urbanspress/gashboard` | `>= v0.1.0 (< v2.0.0)` (`v1.1.1`) | Lockfile verification, `--read-only` orchestration, NGINX `1.30.6` HTTP/3, `--profile auto` & rollback |
 
 ---
 
