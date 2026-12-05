@@ -653,7 +653,7 @@ func RenderGrispSystemdUnit(profileID string) ([]byte, error) {
 	}
 	return []byte(fmt.Sprintf(`# /etc/systemd/system/grisp-stack.service — Profile %s
 [Unit]
-Description=Grabtaculous Hardened GRAB + GrabLab + Grex + Groxy AI Stack (%s)
+Description=Grabtaculous Hardened GRAB + GrabLab + Grex + Grex AI Stack (%s)
 Requires=docker.service
 After=docker.service network-online.target
 

@@ -22,7 +22,7 @@ import (
 func LocateGrabBinary(explicit string) string {
 	return locateBinary(explicit, "GRAB_BIN", "grab", []string{
 		`C:\Program Files\GRAB\grab.exe`,
-		`C:\Development\GRAB\dist\grab-windows-amd64.exe`,
+		`C:\Development\grab.progress\dist\grab-windows-amd64.exe`,
 		"/usr/local/bin/grab",
 		"/usr/bin/grab",
 	})
@@ -32,7 +32,7 @@ func LocateGrabBinary(explicit string) string {
 func LocateGrabmanBinary(explicit string) string {
 	return locateBinary(explicit, "GRABMAN_BIN", "grabman", []string{
 		`C:\Program Files\grabman\grabman.exe`,
-		`C:\Development\grabman\dist\grabman-windows-amd64.exe`,
+		`C:\Development\grabman.progress\dist\grabman-windows-amd64.exe`,
 		"/usr/local/bin/grabman",
 		"/usr/bin/grabman",
 	})

@@ -56,9 +56,9 @@
   - `grabtaculous-linux-arm64` (`linux/arm64`, `CGO_ENABLED=0`)
   - `Grabtaculous-v1.0.0-Guide.pdf` (`docs/releases/pdf/Grabtaculous-v1.0.0-Guide.pdf`)
   - `grabtaculous-v1.0.0-bundle.zip` + `SHA256SUMS.txt`
-- **Next Action & Recommended Model for Step 6 (`Groxy Desk`):**
+- **Next Action & Recommended Model for Step 6 (`DataGrab`):**
   - **Next Step:** Ready for **Gashboard v1.0.0** integration & **Step 6 (`Groxy Desk`)** planning.
-  - **Recommended Antigravity Model:** Use **`Google Hydrogen (Medium)`** for Step 6 (`Groxy Desk`) specification/design docs, **`Google Hydrogen (High)`** for single-module implementation, or **`Orchestrator (Argon)`** for multi-repo Step 6 cross-layer wiring.
+  - **Recommended Antigravity Model:** Use **`Google Hydrogen (Medium)`** for Step 6 (`DataGrab`) specification/design docs, **`Google Hydrogen (High)`** for single-module implementation, or **`Orchestrator (Argon)`** for multi-repo Step 6 cross-layer wiring.
 
 ---
 

@@ -144,9 +144,9 @@ func TestDeployCuratedBlueprintsEndToEnd(t *testing.T) {
 func TestUpstreamEcosystemComposeContracts(t *testing.T) {
 	// Verify frozen upstream v1.x compose templates match Grabtaculous --read-only & loopback contracts.
 	upstreams := []string{
-		filepath.Join(`C:\Development\grablab-cms`, "deploy", "docker-compose.yml"),
-		filepath.Join(`C:\Development\grex-builder`, "deploy", "docker-compose.yml"),
-		filepath.Join(`C:\Development\groxy-ai`, "deploy", "docker-compose.yml"),
+		filepath.Join("..", "..", "grablab-cms.progress", "deploy", "docker-compose.yml"),
+		filepath.Join("..", "..", "grex-builder.progress", "deploy", "docker-compose.yml"),
+		filepath.Join("..", "..", "groxy-ai.progress", "deploy", "docker-compose.yml"),
 	}
 	for _, p := range upstreams {
 		raw, err := os.ReadFile(p)

@@ -25,7 +25,7 @@
 3. Lock down `/etc/ssh/sshd_config.d/99-grabtaculous-hardening.conf` (`PasswordAuthentication no`, `PermitRootLogin no`, `PubkeyAuthentication yes`), validate with `sshd -t`, and reload `ssh`.
 
 ### 1.2 UFW Firewall (Public 80/443 TCP+UDP Only — Internal Ports Never Public)
-Keep `8765–8772` (Grisp), `8090` (Groxy AI), `9000` (PHP-FPM), `5432` (PostgreSQL 18), `3306` (MariaDB 11.8), `6379` (Redis 8.2), and `9440` (`grabtaculousd`) **strictly on `127.0.0.1` or internal Docker bridges**:
+Keep `8765–8772` (Grisp), `8090` (Grex AI), `9000` (PHP-FPM), `5432` (PostgreSQL 18), `3306` (MariaDB 11.8), `6379` (Redis 8.2), and `9440` (`grabtaculousd`) **strictly on `127.0.0.1` or internal Docker bridges**:
 ```bash
 sudo ufw default deny incoming
 sudo ufw default allow outgoing
@@ -87,7 +87,7 @@ sudo mkdir -p /etc/nginx/sites-available /etc/nginx/sites-enabled /etc/nginx/con
 
 ## 2. Hardware Profile Reference Matrix & 15 GB NVMe Reserve Guard
 
-| Profile ID | Hardware Target | NGINX `worker_processes` | Grisp Workers & Ports | Grisp Limit (`GOMEMLIMIT`) | PostgreSQL 18 Limit (`shared_buffers` / `effective_cache`) | Groxy AI | Redis 8.2 (`noeviction`) |
+| Profile ID | Hardware Target | NGINX `worker_processes` | Grisp Workers & Ports | Grisp Limit (`GOMEMLIMIT`) | PostgreSQL 18 Limit (`shared_buffers` / `effective_cache`) | Grex AI | Redis 8.2 (`noeviction`) |
 |---|---|---|---|---|---|---|---|
 | **`vps-6c-12g`** | Legacy Contabo Core (`6 vCPU / 12 GB / 100 GB NVMe`) | `6` | `4` (`8765–8768`) | `640M` (`520MiB`) | `3072M` (`2GB` / `6GB`) | `512M` | `768M` (`512mb`) |
 | **`vps-8c-16g`** | **Bluehost Ashburn (`8 vCPU / 16 GB DDR5 / 200 GB NVMe / 1 Gbit/s`)** | **`8`** | **`6` (`8765–8770`)** | **`768M` (`650MiB`)** | **`4096M` (`2560MB` / `8GB`)** | **`512M`** | **`1024M` (`768mb`)** |
@@ -602,7 +602,7 @@ Execute **before December 8, 2026** so checkouts and email never drop:
 1. **Pre-Cutover Preparation on Bluehost Ashburn (`vps-8c-16g`):**
    - Complete Section 1 bootstrap (`nginx.org` `1.30.6`, QUIC sysctl, UFW `443/tcp` + `443/udp`).
    - Render `vps-8c-16g` templates (`grabtaculous profile render vps-8c-16g` & `grabtaculous edge render`).
-   - Lower DNS `A`/`AAAA` TTL for the store domain to `300s` inside **Gashboard** or **Groxy Desk** (preserving `MX`/`TXT`/`SPF`/`DKIM` email records `100%` byte-identical).
+   - Lower DNS `A`/`AAAA` TTL for the store domain to `300s` inside **Gashboard** or **DataGrab** (preserving `MX`/`TXT`/`SPF`/`DKIM` email records `100%` byte-identical).
 2. **Export SHA-256 Verified Bundle from Contabo (`vps-6c-12g`):**
    ```bash
    docker exec grabtac-postgres-18 pg_dumpall -U grablab > /tmp/pg18-cutover.sql
@@ -641,8 +641,8 @@ Execute **before December 8, 2026** so checkouts and email never drop:
    # 3. Verify 429 flood shield on /api/auth/ burst > 20
    for i in $(seq 1 30); do curl -s -o /dev/null -w "%{http_code} " https://bookstore.example.com/api/auth/login --resolve bookstore.example.com:443:<BLUEHOST_IP>; done
    ```
-5. **Switch DNS via Gashboard / Groxy Desk:**
-   - Apply `A`/`AAAA` cutover in **Gashboard** (`POST /api/https/apply`) or **Groxy Desk** (both verify DNS propagation `422` guard and keep `MX`/`TXT`/`SPF`/`DKIM` email records untouched).
+5. **Switch DNS via Gashboard / DataGrab:**
+   - Apply `A`/`AAAA` cutover in **Gashboard** (`POST /api/https/apply`) or **DataGrab** (both verify DNS propagation `422` guard and keep `MX`/`TXT`/`SPF`/`DKIM` email records untouched).
    - Keep Contabo NGINX running in proxy/read-only mode for 24h while DNS TTL converges, then decommission Contabo cleanly before December 8, 2026.
 
 ---

@@ -1,6 +1,6 @@
 # AGENTS.md — Grabtaculous
 
-**Grabtaculous** (`urbanspress/grabtaculous.progress` / `urbanspress/grabtaculous.stable`, local directory `C:\Development\grabtaculous`) is the Multi-Server Supervisor Daemon, `--read-only` Container & Marketplace Orchestrator, Zero-Downtime `Grisp` Rollout Engine, and Pre-Deploy Snapshot Rollback Daemon for **Step 5 of the Post-1.0 GRAB Ecosystem**.
+**Grabtaculous** (`urbanspress/grabtaculous.progress` / `urbanspress/grabtaculous.stable`, local directory `C:\Development\grabtaculous.progress`) is the Multi-Server Supervisor Daemon, `--read-only` Container & Marketplace Orchestrator, Zero-Downtime `Grisp` Rollout Engine, and Pre-Deploy Snapshot Rollback Daemon for **Step 5 of the Post-1.0 GRAB Ecosystem**.
 
 ---
 
@@ -60,7 +60,7 @@
 ### Mandatory Milestone Snapshot Rule
 - **Ecosystem Snapshot Sync:** At the end of every milestone (before closing the milestone or pushing release promotions), every agent MUST run:
   ```powershell
-  powershell -ExecutionPolicy Bypass -File C:\Development\GRAB\scripts\sync-notebook-sources.ps1
+  powershell -ExecutionPolicy Bypass -File C:\Development\grab.progress\scripts\sync-notebook-sources.ps1
   ```
   so `C:\Development\ECOSYSTEM-SNAPSHOT.md` always reflects the latest Git branches, commits, tags, `AGENTS.md`, `*-EXPERT.md`, `HANDOFF.md`, `docs\ROADMAP.md`, and `specifications\*.md` across all discovered `C:\Development\*` repositories.
 
